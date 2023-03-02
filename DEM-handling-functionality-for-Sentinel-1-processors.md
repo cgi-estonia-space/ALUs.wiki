@@ -43,11 +43,15 @@ By default "nodata" property is not specified for a Copernicus DEM DGED COG tile
 | Nearest Neighbour 3600 | -1.4979214668274 | 1785.27734375 | 284.00804138965 | 277.99419736505 | 89.68 |
 | Nearest Neighbour 10800 | -1.4979214668274 | 1785.27734375 | 284.00779381252 | 277.96732067634 | 89.68 |
 
+Below is a table with absolute difference compared to original tile (cells with orange is the minimum difference out of variants)
+![image](https://user-images.githubusercontent.com/98521380/222393996-51debedd-a868-48ef-93fd-2ebb79e25948.png)
+
+
 Processed files and script:
 
 * Lanczos [3600x3600](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_lanczos_3600x3600.tif) [10800x18000](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_lanczos_10800x10800.tif)
 * Linear [3600x3600](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_linear_3600x3600.tif) [10800x10800](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_linear_10800x10800.tif)
-* Nearest neihgbour [3600x3600](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_nearest-neighbour_3600x3600.tif) [10800x10800](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_nearest-neighbour_10800x10800.tif)
+* Nearest neighbour [3600x3600](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_nearest-neighbour_3600x3600.tif) [10800x10800](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_nearest-neighbour_10800x10800.tif)
 * [processing script](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/resample_all_methods.sh)
 
 
