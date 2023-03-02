@@ -1,0 +1,55 @@
+
+### DEM resampling analysis
+
+Following tiles were resampled using alus-resa tool of the repo.
+
+The original Copernicus_DSM_COG_10_S52_00_W073_00_DEM coastline (Isla Donoso highlighted, coordinates: -51.763658, -72.898335)
+
+![image](https://user-images.githubusercontent.com/98521380/222351701-41205ebf-0af1-4eee-ada2-711d143097d1.png)
+
+Below are examples of resampled tile to 3600x3600 (from original 2400x3600)
+
+Lanczos method
+![image](https://user-images.githubusercontent.com/98521380/222357320-577830f0-3dee-4041-a6c1-55b1017e4c81.png)
+Linear method
+![image](https://user-images.githubusercontent.com/98521380/222357439-5d157ce0-48f2-4e42-bbcc-e2315fafc3e3.png)
+Nearest neighbour
+![image](https://user-images.githubusercontent.com/98521380/222357523-eab3ecb3-8aeb-4d7a-8ed5-9443637af8e2.png)
+
+Based on this one can say that the simplest method suits best for preserving original coastlines
+
+Also a supersampling approach was tested, where tile was resampled to (10800 x 10800)
+
+Lanczos method
+![image](https://user-images.githubusercontent.com/98521380/222358229-384705a0-06a6-4e22-b65c-4d54992b77dc.png)
+Linear method
+![image](https://user-images.githubusercontent.com/98521380/222358463-b8614d04-eb3e-4843-b083-09af34331bf6.png)
+Nearest neighbour
+![image](https://user-images.githubusercontent.com/98521380/222358558-664b64cb-652e-4162-a43b-341743772373.png)
+
+Supersampling do not give much benefit, because overall coastlines would drift even more or preserve similar pattern
+
+Finally an overall raster statistics table is presented below (gdalinfo -stats)
+
+By default "nodata" property is not specified for a Copernicus DEM DGED COG tile, hence first all the tiles were converted using `gdal_calc.py -A ... --outfile=... --calc="A" --NoDataValue=0`
+
+| Tile | Min | Max | Mean | Std dev | Valid pixel percentage (pixels without nodata value) |
+| ------------- | ------------- | ------------- | ------------- | ------------- | ------------- |
+| Original S52 W073  | -1.4979214668274 | 1785.27734375 | 284.00788756535 | 277.98064616023 | 89.68 |
+| Lanczos 3600  | -5.7198605537415 | 1785.6450195312 | 284.0079505479 | 277.98745719735 | 89.98 |
+| Lanczos 10800 | -9.0012903213501 | 1786.0390625 | 284.00678284848 | 277.96903518083 | 90.24 |
+| Linear 3600 | -1.2428990602493 | 1785.27734375 | 284.00793926131 | 277.97955250978 | 89.74 |
+| Linear 10800 | -0.88902705907822 | 1784.6987304688 | 284.00678502042 | 277.95369293139 | 89.79 |
+| Nearest Neighbour 3600 | -1.4979214668274 | 1785.27734375 | 284.00804138965 | 277.99419736505 | 89.68 |
+| Nearest Neighbour 10800 | -1.4979214668274 | 1785.27734375 | 284.00779381252 | 277.96732067634 | 89.68 |
+
+Processed files and script:
+
+* Lanczos [3600x3600](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_lanczos_3600x3600.tif) [10800x18000](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_lanczos_10800x10800.tif)
+* Linear [3600x3600](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_linear_3600x3600.tif) [10800x10800](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_linear_10800x10800.tif)
+* Nearest neihgbour [3600x3600](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_nearest-neighbour_3600x3600.tif) [10800x10800](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_nearest-neighbour_10800x10800.tif)
+* [processing script](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/resample_all_methods.sh)
+
+
+
+
