@@ -6,9 +6,11 @@ The second option for DEM that are supported beside SRTM3. For SRTM3 calculation
 Since ALUs S1 processor inherit a lot of the logic from SNAP the same problem persists. In the coherence estimation process the bug has been alleviated so that the chunk in backgeocoding process that crosses the DEM tiles with different width is not processed, since pixel index calculations would draw an error/out-of-bounds state and even if by some magic would acquire some value, would be wrong (see the post in SNAP forum). Below is an example of output by `alus-coh`. Scene boundaries in blue, it crosses N49-N51 tiles, where in the bottom can be seen data not processed.
 ![image](https://user-images.githubusercontent.com/98521380/222672775-e9ac8765-d135-429a-b307-08acaf9fb9d3.png)
 
-In order to "fix" this, a tile resampling approach is proposed. This means that tiles that differ in width are resampled up to a resolution of the highest width tile. In case of previous example - all N50 and N51 tiles would be resampled from 2400 to 3600 pixel width, based on N49 tiles' width of 3600. Height does not change. Below is an example of a scene processed such way(same processing and inputs as previous example).
+In order to "fix" this, a tile resampling approach is proposed. This means that tiles that differ in width are resampled up to a resolution of the highest width of a tile in a tile set. In case of previous example - all N50 and N51 tiles would be resampled from 2400 to 3600 pixel width, based on N49 tiles' width of 3600. Height does not change. Below is an example of a scene processed such way(same processing and inputs as previous example).
 
+![image](https://user-images.githubusercontent.com/98521380/222677375-2fdec447-3360-4707-b8e5-4ce51c4ae787.png)
 
+This would enable calculations to run pixel indices calculations a uniform grid supported by equal pixel sizes with equal tile dimensions.
 
 
 ### Resampling analysis
