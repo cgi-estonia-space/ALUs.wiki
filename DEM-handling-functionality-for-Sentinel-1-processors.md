@@ -68,6 +68,16 @@ Processed files and script:
 * Nearest neighbour [3600x3600](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_nearest-neighbour_3600x3600.tif) [10800x10800](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_nearest-neighbour_10800x10800.tif)
 * [processing script](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/resample_all_methods.sh)
 
+#### Comparison based on calibration routine
+
+A full scene covering the previous tile and neighboring tiles is processed.
+
+Full command:
+```
+alus-cal -i S1A_IW_SLC__1SDV_20220306T235614_20220306T235642_042207_0507B2_2270.zip -o /tmp --ll info -p VV -t sigma -aoi "POLYGON((-72.827919 -51.973301,-69.389046 -51.141209,-70.393578 -49.548401,-73.725533 -50.353531000000004,-72.827919 -51.973301))" -dem "Copernicus_DSM_COG_10_S50_00_W071_00_DEM.tif Copernicus_DSM_COG_10_S50_00_W072_00_DEM.tif" -dem "Copernicus_DSM_COG_10_S51_00_W070_00_DEM.tif Copernicus_DSM_COG_10_S51_00_W071_00_DEM.tif" -dem "Copernicus_DSM_COG_10_S51_00_W072_00_DEM.tif Copernicus_DSM_COG_10_S51_00_W073_00_DEM.tif" -dem "Copernicus_DSM_COG_10_S51_00_W074_00_DEM.tif Copernicus_DSM_COG_10_S52_00_W070_00_DEM.tif" -dem "Copernicus_DSM_COG_10_S52_00_W071_00_DEM.tif Copernicus_DSM_COG_10_S52_00_W072_00_DEM.tif" -dem "Copernicus_DSM_COG_10_S52_00_W073_00_DEM.tif Copernicus_DSM_COG_10_S52_00_W074_00_DEM.tif"
+```
+
+Baseline scene is processed without resampling.
 
 
 
