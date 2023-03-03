@@ -79,5 +79,36 @@ alus-cal -i S1A_IW_SLC__1SDV_20220306T235614_20220306T235642_042207_0507B2_2270.
 
 Baseline scene is processed without resampling.
 
+![image](https://user-images.githubusercontent.com/98521380/222706092-37e2a2c8-7159-46b3-982a-c7d736922263.png)
 
+A visible pattern can be seen on the tile overlap (from S50 to S51)
+![image](https://user-images.githubusercontent.com/98521380/222706696-3ba80fd8-022f-4672-a2da-5d16d13dd382.png)
 
+Otherwise scene produces correct results.
+
+Same scene was processed, but with resampling introduced to tiles (ones with S51-S52 were resampled to width 3600 based on S50 tiles' width).
+Visually they produce similar results. Below the differences with the one above are illustrated. Lanczos results are not presented, because they introduce too much error on nodata areas while being similar to linear interpolation in terms of average values.
+
+**Linear**
+![image](https://user-images.githubusercontent.com/98521380/222707567-ea0533a9-e8c7-40e6-aff1-6ba86e3be843.png)
+
+A nodata area, same as above on the tile resample showcase
+![image](https://user-images.githubusercontent.com/98521380/222708123-9fa8d556-06ad-49bb-a45c-110bca0bcdf6.png)
+
+**Nearest neighbour**
+![image](https://user-images.githubusercontent.com/98521380/222707835-caee9ea4-0853-40dd-82bc-240ed9bf5205.png)
+
+A nodata area
+![image](https://user-images.githubusercontent.com/98521380/222708214-21dd1fdf-6988-4185-9ced-247a59094950.png)
+
+Based on comparison of difference images the coastline is better represented for 'nearest neighbor' method(as was already concluded in the statistics), visually difference pictures differ, but other advantage is hard to tell. What be generally derived, that on areas where elevation changes less, the difference between resampled and non-resampled tiles processing is less (green-blue indicating less difference), while on higher elevation changes the difference grows larger (orange).
+
+What can be concluded is that on pure raster data a visible resampling introduced error pattern is visible.
+
+**Nearest neighbor**
+![image](https://user-images.githubusercontent.com/98521380/222708941-cb18e934-ba03-47b9-b296-1b17694df420.png)
+
+**Linear**
+![image](https://user-images.githubusercontent.com/98521380/222709120-e4a4bae8-ee83-438c-8d42-f144ae613b1f.png)
+
+Hence based on this Linear resample method is clearly more suitable. Although coastal areas do have slightly more errors.
