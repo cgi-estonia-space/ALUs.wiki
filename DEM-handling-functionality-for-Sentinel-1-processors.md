@@ -3,6 +3,8 @@
 
 The second option for DEM that are supported beside SRTM3. For SRTM3 calculations are simpler because of the inherent property of tiles where width, height and pixel size do not change. But Copernicus DEM mission enables global coverage at better resolution (up to 30m, for some cases 10m). Issue with these tiles are that they differ in width depending on latitude range. This also influences calculations on SAR data (backgeocoding and terrain correction for ALUS) for any operation that requires DEM as an input. The baseline software SNAP has problems when the scenes cross the boundaries of the COPDEM tiles that have different width. Issues are described in this post - https://forum.step.esa.int/t/copernicus-dem-complications-when-coregistering-s1/38659 
 
+![image](https://user-images.githubusercontent.com/98521380/223426050-ffba274c-8713-4239-9b74-91004f77e387.png)
+
 Since ALUs S1 processor inherit a lot of the logic from SNAP the same problem persists. In the coherence estimation process the bug has been alleviated so that the chunk in backgeocoding process that crosses the DEM tiles with different width is not processed, since pixel index calculations would draw an error/out-of-bounds state and even if by some magic would acquire some value, would be wrong (see the post in SNAP forum). Below is an example of output by `alus-coh`. Scene boundaries in blue, it crosses N49-N51 tiles, where in the bottom can be seen data not processed.
 ![image](https://user-images.githubusercontent.com/98521380/222672775-e9ac8765-d135-429a-b307-08acaf9fb9d3.png)
 
@@ -29,6 +31,8 @@ Linear method
 ![image](https://user-images.githubusercontent.com/98521380/222357439-5d157ce0-48f2-4e42-bbcc-e2315fafc3e3.png)
 Nearest neighbour
 ![image](https://user-images.githubusercontent.com/98521380/222357523-eab3ecb3-8aeb-4d7a-8ed5-9443637af8e2.png)
+Row neighbour
+
 
 Based on this one can say that the simplest method suits best for preserving original coastlines
 
@@ -56,6 +60,8 @@ By default "nodata" property is not specified for a Copernicus DEM DGED COG tile
 | Linear 10800 | -0.88902705907822 | 1784.6987304688 | 284.00678502042 | 277.95369293139 | 89.79 |
 | Nearest Neighbour 3600 | -1.4979214668274 | 1785.27734375 | 284.00804138965 | 277.99419736505 | 89.68 |
 | Nearest Neighbour 10800 | -1.4979214668274 | 1785.27734375 | 284.00779381252 | 277.96732067634 | 89.68 |
+| Row Neighbour 3600 | -1.4979157447815 | 1785.27734375 | 316.6296521441 | 275.34836244143 | 89.7 |
+| Row neighbour 10800 | -1.4979214668274 | 1785.27734375 | 316.66728083119 | 275.3403573072 | 89.68 |
 
 Below is a table with absolute difference compared to original tile (cells with orange is the minimum difference out of variants)
 ![image](https://user-images.githubusercontent.com/98521380/222393996-51debedd-a868-48ef-93fd-2ebb79e25948.png)
