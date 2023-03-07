@@ -117,4 +117,8 @@ What can be concluded is that on pure raster data a visible resampling introduce
 **Linear**
 ![image](https://user-images.githubusercontent.com/98521380/222709120-e4a4bae8-ee83-438c-8d42-f144ae613b1f.png)
 
+**Row neighbour**
+![image](https://user-images.githubusercontent.com/98521380/223502954-fd3efd0a-5c12-4d1f-a27c-1c461892864f.png)
+
+
 Hence based on this Linear resample method is clearly more suitable. Although coastal areas do have slightly more errors.
