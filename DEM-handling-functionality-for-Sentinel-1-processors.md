@@ -19,35 +19,7 @@ This would enable calculations to run pixel indices calculations a uniform grid 
 
 Following tiles were resampled using alus-resa tool of the repo.
 
-The original Copernicus_DSM_COG_10_S52_00_W073_00_DEM coastline (Isla Donoso highlighted, coordinates: -51.763658, -72.898335)
-
-![image](https://user-images.githubusercontent.com/98521380/222351701-41205ebf-0af1-4eee-ada2-711d143097d1.png)
-
-Below are examples of resampled tile to 3600x3600 (from original 2400x3600)
-
-Lanczos method
-![image](https://user-images.githubusercontent.com/98521380/222357320-577830f0-3dee-4041-a6c1-55b1017e4c81.png)
-Linear method
-![image](https://user-images.githubusercontent.com/98521380/222357439-5d157ce0-48f2-4e42-bbcc-e2315fafc3e3.png)
-Nearest neighbour
-![image](https://user-images.githubusercontent.com/98521380/222357523-eab3ecb3-8aeb-4d7a-8ed5-9443637af8e2.png)
-Row neighbour
-
-
-Based on this one can say that the simplest method suits best for preserving original coastlines
-
-Also a supersampling approach was tested, where tile was resampled to (10800 x 10800)
-
-Lanczos method
-![image](https://user-images.githubusercontent.com/98521380/222358229-384705a0-06a6-4e22-b65c-4d54992b77dc.png)
-Linear method
-![image](https://user-images.githubusercontent.com/98521380/222358463-b8614d04-eb3e-4843-b083-09af34331bf6.png)
-Nearest neighbour
-![image](https://user-images.githubusercontent.com/98521380/222358558-664b64cb-652e-4162-a43b-341743772373.png)
-
-Supersampling do not give much benefit, because overall coastlines would drift even more or preserve similar pattern
-
-Finally an overall raster statistics table is presented below (gdalinfo -stats)
+An overall raster statistics table is presented below (gdalinfo -stats)
 
 By default "nodata" property is not specified for a Copernicus DEM DGED COG tile, hence first all the tiles were converted using `gdal_calc.py -A ... --outfile=... --calc="A" --NoDataValue=0`
 
@@ -69,7 +41,27 @@ By default "nodata" property is not specified for a Copernicus DEM DGED COG tile
 
 
 Below is a table with absolute difference compared to original tile (cells with orange is the minimum difference out of variants)
-![image](https://user-images.githubusercontent.com/98521380/223486799-744243e6-23d0-4388-92ab-055f2530bfa5.png)
+![image](https://user-images.githubusercontent.com/98521380/223487706-0e886aa6-89a4-4a13-98b6-b670bd3f2dac.png)
+
+Based on statistics one can say that the simplest method suits best for preserving original coastlines. Also when resampling width is a double, quadruple (2 powers) larger than original then added pixels will almost mirror the original pixel values with nearest-neighbour and row-neighbour resampling logic. 'Row-neighbour' is a custom one developed in ALUs where each resampled pixel mirrors the input row by row, no
+column wise interpolation is done.
+
+One of the most important aspects would be coastline mirroring (the nodata values distribution). Below are examples of coastlines produced by Linear, Nearest-Neighbour and Row-Neighbour resamplings.
+
+The original Copernicus_DSM_COG_10_S52_00_W073_00_DEM coastline (Isla Donoso highlighted, coordinates: -51.763658, -72.898335)
+
+![image](https://user-images.githubusercontent.com/98521380/222351701-41205ebf-0af1-4eee-ada2-711d143097d1.png)
+
+Resampled tile to 3600x3600 (from original 2400x3600)
+Linear method
+Nearest neighbour
+Row neighbour
+
+Resampled tile to 4800x3600 (from original 2400x3600)
+
+Linear method
+Nearest neighbour
+Row neighbour
 
 
 Processed files and script:
