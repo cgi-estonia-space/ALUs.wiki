@@ -54,22 +54,25 @@ The original Copernicus_DSM_COG_10_S52_00_W073_00_DEM coastline (Isla Donoso hig
 
 Resampled tile to 3600x3600 (from original 2400x3600)
 Linear method
+![image](https://user-images.githubusercontent.com/98521380/223491251-860ec10c-fd50-490e-85e2-6d7b7091af5a.png)
 Nearest neighbour
+![image](https://user-images.githubusercontent.com/98521380/223491450-3d4fe398-6ebc-4f86-9a1d-e1d2f49e69ee.png)
 Row neighbour
+![image](https://user-images.githubusercontent.com/98521380/223491535-7f74b969-faba-400f-9da7-55d97af9b3a9.png)
+
 
 Resampled tile to 4800x3600 (from original 2400x3600)
 
 Linear method
+![image](https://user-images.githubusercontent.com/98521380/223492357-00fe5537-9372-4f0e-ae22-a7ec4b38b924.png)
 Nearest neighbour
+![image](https://user-images.githubusercontent.com/98521380/223492276-76bf9d14-bc17-485b-937d-133e459c6c21.png)
 Row neighbour
+![image](https://user-images.githubusercontent.com/98521380/223492122-034a8e47-935e-4e56-ab87-19f87b6bc6ae.png)
 
 
-Processed files and script:
 
-* Lanczos [3600x3600](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_lanczos_3600x3600.tif) [10800x18000](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_lanczos_10800x10800.tif)
-* Linear [3600x3600](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_linear_3600x3600.tif) [10800x10800](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_linear_10800x10800.tif)
-* Nearest neighbour [3600x3600](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_nearest-neighbour_3600x3600.tif) [10800x10800](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/Copernicus_DSM_COG_10_S52_00_W073_00_DEM_nearest-neighbour_10800x10800.tif)
-* [processing script](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample/resample_all_methods.sh)
+Processed files and script are listed at - https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/
 
 #### Comparison based on calibration routine
 
