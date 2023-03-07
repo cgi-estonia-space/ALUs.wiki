@@ -120,5 +120,9 @@ What can be concluded is that on pure raster data a visible resampling introduce
 **Row neighbour**
 ![image](https://user-images.githubusercontent.com/98521380/223502954-fd3efd0a-5c12-4d1f-a27c-1c461892864f.png)
 
+**Original without resampling (tile 2400x3600)**
+![image](https://user-images.githubusercontent.com/98521380/223503340-96f5bf83-a27b-4fa9-8de6-a2364df613aa.png)
+
+
 
 Hence based on this Linear resample method is clearly more suitable. Although coastal areas do have slightly more errors.
