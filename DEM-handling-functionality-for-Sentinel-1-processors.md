@@ -53,10 +53,13 @@ The original Copernicus_DSM_COG_10_S52_00_W073_00_DEM coastline (Isla Donoso hig
 ![image](https://user-images.githubusercontent.com/98521380/222351701-41205ebf-0af1-4eee-ada2-711d143097d1.png)
 
 Resampled tile to 3600x3600 (from original 2400x3600)
+
 Linear method
 ![image](https://user-images.githubusercontent.com/98521380/223491251-860ec10c-fd50-490e-85e2-6d7b7091af5a.png)
+
 Nearest neighbour
 ![image](https://user-images.githubusercontent.com/98521380/223491450-3d4fe398-6ebc-4f86-9a1d-e1d2f49e69ee.png)
+
 Row neighbour
 ![image](https://user-images.githubusercontent.com/98521380/223491535-7f74b969-faba-400f-9da7-55d97af9b3a9.png)
 
@@ -65,14 +68,16 @@ Resampled tile to 4800x3600 (from original 2400x3600)
 
 Linear method
 ![image](https://user-images.githubusercontent.com/98521380/223492357-00fe5537-9372-4f0e-ae22-a7ec4b38b924.png)
+
 Nearest neighbour
 ![image](https://user-images.githubusercontent.com/98521380/223492276-76bf9d14-bc17-485b-937d-133e459c6c21.png)
+
 Row neighbour
 ![image](https://user-images.githubusercontent.com/98521380/223492122-034a8e47-935e-4e56-ab87-19f87b6bc6ae.png)
 
 
 
-Processed files and script are listed at - https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/
+Processed files and script are listed at - https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/dem_resample
 
 #### Comparison based on calibration routine
 
@@ -95,6 +100,9 @@ Otherwise scene produces correct results.
 Same scene was processed, but with resampling introduced to tiles (ones with S51-S52 were resampled to width 3600 based on S50 tiles' width).
 Visually they produce similar results. Below the differences with the one above are illustrated. Lanczos results are not presented, because they introduce too much error on nodata areas while being similar to linear interpolation in terms of average values.
 
+Legend
+![image](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/rastcomp_rel_err_legend.png)
+
 **Linear**
 ![image](https://user-images.githubusercontent.com/98521380/222707567-ea0533a9-e8c7-40e6-aff1-6ba86e3be843.png)
 
@@ -107,9 +115,17 @@ A nodata area, same as above on the tile resample showcase
 A nodata area
 ![image](https://user-images.githubusercontent.com/98521380/222708214-21dd1fdf-6988-4185-9ced-247a59094950.png)
 
-Based on comparison of difference images the coastline is better represented for 'nearest neighbor' method(as was already concluded in the statistics), visually difference pictures differ, but other advantage is hard to tell. What be generally derived, that on areas where elevation changes less, the difference between resampled and non-resampled tiles processing is less (green-blue indicating less difference), while on higher elevation changes the difference grows larger (orange).
+**Row neighbour**
+![image](https://user-images.githubusercontent.com/98521380/223639368-482d6206-dc1a-4870-b309-7db78fe9fc39.png)
 
-What can be concluded is that on pure raster data a visible resampling introduced error pattern is visible.
+A nodata area
+![image](https://user-images.githubusercontent.com/98521380/223640177-ba04d5ea-6077-429c-b876-67be693ee48c.png)
+
+
+
+Based on comparison of difference images the coastline is better represented for 'nearest neighbor' and 'row neighbour' method(as was already concluded in the statistics). What be generally derived, that on areas where elevation changes less, the difference between resampled and non-resampled tiles processing is less (green-blue indicating less difference), while on higher elevation changes the difference grows larger (orange).
+
+What can be concluded is that on pure raster data a visible resampling introduced error pattern is visible for nearest neighbour.
 
 **Nearest neighbor**
 ![image](https://user-images.githubusercontent.com/98521380/222708941-cb18e934-ba03-47b9-b296-1b17694df420.png)
@@ -123,6 +139,7 @@ What can be concluded is that on pure raster data a visible resampling introduce
 **Original without resampling (tile 2400x3600)**
 ![image](https://user-images.githubusercontent.com/98521380/223503340-96f5bf83-a27b-4fa9-8de6-a2364df613aa.png)
 
+Below is a table that shows nodata area mismatch first ('Bad pixels') and then the overall pixel difference
+![image](https://user-images.githubusercontent.com/98521380/223640498-663fea05-45b3-4fac-bd06-316d2db2560e.png)
 
-
-Hence based on this Linear resample method is clearly more suitable. Although coastal areas do have slightly more errors.
+The 'row neighbor' resample technique is having least difference with the non resampled tiles' processing, indicated in orange.
