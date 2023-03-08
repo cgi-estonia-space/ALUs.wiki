@@ -101,6 +101,7 @@ Same scene was processed, but with resampling introduced to tiles (ones with S51
 Visually they produce similar results. Below the differences with the one above are illustrated. Lanczos results are not presented, because they introduce too much error on nodata areas while being similar to linear interpolation in terms of average values.
 
 Legend
+
 ![image](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/rastcomp_rel_err_legend.png)
 
 **Linear**
@@ -146,20 +147,21 @@ The 'row neighbor' resample technique is having least difference with the non re
 
 #### Comparison based on coherence estimation routine
 
-Finally a coherence scene is compared based on the scene in the beginning of this topic. Only linear and row neighbour resampling strategies are compared. Current scene is less 'mountainous'
+Finally a coherence scene is compared based on the scene in the beginning of this topic. Only linear and row neighbour resampling strategies are compared. Current scene is less 'mountainous'.
 
 Processing command:
 ```
 alus-coh -r S1B_IW_SLC__1SDV_20210615T054959_20210615T055026_027363_0344A0_83FE.SAFE -s S1B_IW_SLC__1SDV_20210721T055001_20210721T055028_027888_0353E2_E1B5.SAFE --orbit_dir flood_in_belgium_germany/aux/ -p VH --dem "Copernicus_DSM_COG_10_N49_00_E004_00_DEM.tif Copernicus_DSM_COG_10_N49_00_E005_00_DEM.tif Copernicus_DSM_COG_10_N49_00_E006_00_DEM.tif Copernicus_DSM_COG_10_N49_00_E007_00_DEM.tif Copernicus_DSM_COG_10_N50_00_E003_00_DEM.tif Copernicus_DSM_COG_10_N50_00_E004_00_DEM.tif Copernicus_DSM_COG_10_N50_00_E005_00_DEM.tif Copernicus_DSM_COG_10_N50_00_E006_00_DEM.tif Copernicus_DSM_COG_10_N50_00_E007_00_DEM.tif Copernicus_DSM_COG_10_N51_00_E003_00_DEM.tif Copernicus_DSM_COG_10_N51_00_E004_00_DEM.tif Copernicus_DSM_COG_10_N51_00_E005_00_DEM.tif Copernicus_DSM_COG_10_N51_00_E006_00_DEM.tif Copernicus_DSM_COG_10_N51_00_E007_00_DEM.tif" -o flood_in_belgium_germany/alus/S1B_IW_SLC__1SDV_20210615T054959_20210615T055026_027363_0344A0_83FE_Orb_Stack_IW123_coh_deb_mrg_tc.tif --ll info
 ```
-Original non resampled processed
+**Original non resampled processed**
 
 ![image](https://user-images.githubusercontent.com/98521380/222672775-e9ac8765-d135-429a-b307-08acaf9fb9d3.png)
 
-Linear resampled DEM tiles
+**Linear resampled DEM tiles**
+
 ![image](https://user-images.githubusercontent.com/98521380/223661967-08a77d53-0b8d-42dd-a079-46e71b11009f.png)
 
-Row Neighbour resampled DEM tiles
+**Row Neighbour resampled DEM tiles**
 
 ![image](https://user-images.githubusercontent.com/98521380/223662553-92a7ee8a-9f80-48db-a635-4246a8cbb582.png)
 
@@ -169,7 +171,6 @@ Linear resampled DEM tiles nodata area
 
 ![image](https://user-images.githubusercontent.com/98521380/223662957-1c5b1d3e-e1fd-4f8d-beb3-948e9bd45b75.png)
 
-
 Row neighbour resampled DEM tiles nodata area
 
 ![image](https://user-images.githubusercontent.com/98521380/223662894-6c29e50b-08fc-4a14-b7d9-436d626c0a75.png)
@@ -177,6 +178,7 @@ Row neighbour resampled DEM tiles nodata area
 Finally stats of the differences
 
 | Method | Bad pixels | Bad pixels % | Avg relative difference % | Avg relative difference median ppm |
+| ------------- | ------------- | ------------- | ------------- | ------------- |
 | Linear | 38635302 | 7.600501 | 2.509619 | 6498.420611 |
 | Row neighbour | 38604483 | 7.594438 | 1.698171 | 3386.448370 |
 
