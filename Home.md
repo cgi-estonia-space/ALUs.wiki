@@ -1,1 +1,1 @@
-Welcome to the ALUs wiki!
+This includes complementary information about ALUs, user manuals and the details behind it. For nice and quicker overview to getting started, please read [README](https://github.com/cgi-estonia-space/ALUs/blob/development/README.md)
