@@ -3,12 +3,12 @@
 
 Following was performed on AWS [p3.8xlarge instance](https://aws.amazon.com/ec2/instance-types/).\
 Exact commands and story available here - https://github.com/cgi-estonia-space/ALUs-benchmark/blob/main/stories/run_maharashtra.sh \
-Using ALUs version 1.6 available here - https://github.com/cgi-estonia-space/ALUs/releases/tag/v1.6.0
+Using ALUs version 1.6 available here - https://github.com/cgi-estonia-space/ALUs/releases/tag/v1.6.0 \
 SNAP version - 9.3.0
 
 ## Single subswath
 
-The subswath (IW2) contains full landmass hence, a perfect example to validate processing speed, since none of the areas are masked.
+The subswath (IW2) contains full landmass hence, a perfect example to validate processing speed, since none of the areas are masked. Although reference and secondary scenes are in offset which would lessen the calculations (6 bursts out of the 9 maximum).
 
 | coherence_1sw_srtm3                                                                           | min                  | max                  | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------------- | -------------------- | -------------------- | -------------------- | -------------------- | ------------- | ---------------- |
@@ -31,5 +31,24 @@ Spots of difference accumulated from floating point calculations. See details - 
 
 ![image](https://github.com/cgi-estonia-space/ALUs/assets/98521380/3581e3f9-03db-4e6c-a83f-d88740880902)
 
+## Whole scene (3 subswaths)
 
+Contains almost full landmass hence, a perfect example to validate processing speed, some coastal area to test the masking. Reference and secondary scenes are in offset which would lessen the calculations (6 bursts out of the 9 maximum).
 
+| coherence_3sw_srtm3                                                                                               | min                 | max                  | mean                 | std dev              | valid percent | processing time  |
+| ----------------------------------------------------------------------------------------------------------------- | ------------------- | -------------------- | -------------------- | -------------------- | ------------- | ---------------- |
+| S1B_IW_SLC__1SDV_20210615T054959_20210615T055026_027363_0344A0_83FE_Orb_Stack_coh_deb_mrg_IW1_IW2_IW3_tc_snap.tif | 4.58E-06            | 0.99834734201431     | 0.25892419297226     | 0.17795706947082     | 67.59         | 143.63           |
+| S1B_IW_SLC__1SDV_20210615T054959_20210615T055026_027363_0344A0_83FE_Orb_Stack_coh_deb_mrg_IW1_IW2_IW3_tc.tif      | 7.72E-06            | 0.99834555387497     | 0.25899367138914     | 0.17797288287752     | 67.59         | 39.516           |
+|                                                                                                                   | 3.1410768315255E-06 | 1.78813933993105E-06 | 6.94784168799867E-05 | 1.58134067000104E-05 | 0             | 3.63473023585383 |
+
+Pixel by pixel comparisons
+
+| DEM single subswath | bad pixels % | pixels different % | avg relative difference PPM |
+|------------------------|--------------|--------------------|-----------------------------|
+| SRTM3 | 0.000018 | 67.563642 | 1519.594611569152221 |
+
+Again, same conclusions can be drawn as before, although since data amount is trice over the single subwath, the I/O speed does influence the difference between CPU and GPU based solution.
+
+Below is a colored average relative difference.
+
+![image](https://github.com/cgi-estonia-space/ALUs/assets/98521380/dc151b08-5cf9-42e7-8146-65b877cf7623)
