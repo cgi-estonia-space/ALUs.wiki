@@ -3,7 +3,7 @@
 
 # Benchmark
 
-The sections below describe comparison of ALUs-generated Sentinel-1 products to SNAP-generated products. 
+The sections below describe comparison of ALUs-generated Sentinel-1 calibrated, geocoded products to respective SNAP-generated products. 
 
 The benchmarking exercise was performed on AWS [p3.8xlarge instance](https://aws.amazon.com/ec2/instance-types/).\
 The exact commands and story are available here - https://github.com/cgi-estonia-space/ALUs-benchmark/blob/main/stories/run_maharashtra.sh \
