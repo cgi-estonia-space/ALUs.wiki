@@ -3,7 +3,7 @@
 
 # Benchmark
 
-Following was performed on AWS [p3.8xlarge instance](https://aws.amazon.com/ec2/instance-types/). Exact commands and story available here - https://github.com/cgi-estonia-space/ALUs-benchmark/blob/main/stories/run_maharashtra.sh
+Following was performed on AWS [p3.8xlarge instance](https://aws.amazon.com/ec2/instance-types/). Exact commands and story available here - https://github.com/cgi-estonia-space/ALUs-benchmark/blob/main/stories/run_maharashtra.sh Using ALUs version 1.6 available here - https://github.com/cgi-estonia-space/ALUs/releases/tag/v1.6.0
 
 ## Single subswath
 The subswath (IW2) contains full landmass hence, a perfect example to validate processing speed, since none of the areas are masked.
@@ -41,6 +41,36 @@ Below are colored relative difference rasters (differing pixels are hard to spot
 **COPDEM 30m**
 
 ![image](https://github.com/cgi-estonia-space/ALUs/assets/98521380/4cfdf9a7-ac78-4616-a893-a6599064eae9)
+
+## Whole scene (3 subswaths)
+
+The scene contains about 15% of sea that is masked out during the processing.
+
+| calibration_3sw_srtm3                                                                               | min      | max             | mean                 | std dev              | valid percent | processing time  |
+| ----------------------------------------------------------------------------------------------------------- | -------- | --------------- | -------------------- | -------------------- | ------------- | ---------------- |
+| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_deb_mrg_IW1_IW2_IW3_tc_snap.tif | 3.55E-09 | 403.77536010742 | 0.038183092419879    | 0.07526116163104     | 59.56         | 47.257           |
+| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_deb_mrg_IW1_IW2_IW3_tc.tif      | 3.55E-09 | 403.77536010742 | 0.038183064136637    | 0.075261126198311    | 59.56         | 30.214           |
+| Difference                                                                                                  | 0        | 0               | 2.82832419984391E-08 | 3.54327290008616E-08 | 0             | 1.56407625604025 |
+
+
+| calibration_3sw_copdem                                                                              | min      | max             | mean                 | std dev              | valid percent | processing time  |
+| ----------------------------------------------------------------------------------------------------------- | -------- | --------------- | -------------------- | -------------------- | ------------- | ---------------- |
+| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_deb_mrg_IW1_IW2_IW3_tc_snap.tif | 8.20E-09 | 523.56628417969 | 0.039470374739396    | 0.091372051397192    | 59.49         | 170.027          |
+| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_deb_mrg_IW1_IW2_IW3_tc.tif      | 8.20E-09 | 523.56628417969 | 0.03947034975309     | 0.09137200920301     | 59.49         | 29.991           |
+| Difference                                                                                                  | 0        | 0               | 2.49863060033939E-08 | 4.21941820094585E-08 | 0             | 5.66926744690074 |
+
+Again, same conclusions can be drawn as before, although since data amount is trice over the single subwath, the I/O speed does influence the difference between CPU and GPU based solution. Also, calibration routine is not that math heavy as coherence estimation for example, the pure gain over the CPU solution is not that high.
+
+Pixel by pixel comparisons are showing little larger disparity, but this comes from the fact that sea is masked where coastline pixels introduce more floating point calculation influence disparity. Also there are 3 times more pixels hence little errors on subswath do accumulate over the area. Below statistics is displayed a resulting raster rather than pixel scarce relative difference picture (a COPDEM 30m produced result).
+
+| DEM single subswath | bad pixels % | pixels different % | avg relative difference PPM |
+|------------------------|--------------|--------------------|-----------------------------|
+| SRTM3 | 0.000074 | 3.181084 | 11.108893449756106 |
+| COPDEM 30m | 0.000073 | 0.225636 | 93.170354827889327 |
+
+![image](https://github.com/cgi-estonia-space/ALUs/assets/98521380/8f40cf99-6626-485f-ac1d-db854521c348)
+
+## Practical GPU gains
 
 
 
