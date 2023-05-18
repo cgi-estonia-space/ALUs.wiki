@@ -11,7 +11,18 @@ The benchmarking exercise uses ALUs version 1.6, available here - https://github
 
 ## Single subswath
 
-The subswath (IW2) contains full landmass hence, a perfect example to validate processing speed, since none of the areas are masked.
+A single subswath level benchmark was performed on a Sentinel-1 SLC image from 22.07.2021 (product name shown in table below). The subswath (IW2) contains full landmass, hence it provides a perfect example to validate processing speed, since none of the areas are masked out during the terrain correction step.
+
+The two tables below show the comparison results for Calibration Routine outputs, with the SRTM3 and Copernicus 30 DEM's used, respectively. The column names are described below:
+
+min: ###
+max: ###
+mean: ###
+std dev: ###
+valid percent: ###
+processing time: Processing time in seconds. 
+
+
 
 | calibration_1sw_srtm3                                                                  | min      | max             | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------- | -------- | --------------- | -------------------- | -------------------- | ------------- | ---------------- |
