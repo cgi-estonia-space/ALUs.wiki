@@ -52,3 +52,11 @@ Again, same conclusions can be drawn as before, although since data amount is tr
 Below is a colored average relative difference.
 
 ![image](https://github.com/cgi-estonia-space/ALUs/assets/98521380/dc151b08-5cf9-42e7-8146-65b877cf7623)
+
+## Practical GPU gains
+
+Below is a screenshot from one of the NVIDIA provided profilers. This one show kernels run (on the left) along with the total GPU time in percentage consumed by that calculation. On the right side is the total (which is longer from usual because of the profiling overhead) time and also GPU specific stuff like "Compute Utilization" which is marked in red. From that we can conclude that the current implementation would be able to process 3 subswaths around ~68% faster, if the implementation could harness GPU all the time. In the main timeline view a lot of gaps can be seen. Hence a ~40 second processing time for SRTM3 scene could be up to 13 seconds only. This was measured on a personal computer with NVIDIA GeForce GTX 1660 Ti GPU. On a cloud/grid level GPU where floating point calculations throughput is not capped, this would mean smaller "Compute Utilization" and hence even faster theoretical processing time. Also those devices have more memory, hence multiple scenes could be processed in parallel
+
+![coherence_nvvp](https://github.com/cgi-estonia-space/ALUs/assets/98521380/8fda2bbb-7992-455b-9adc-a9b9cc521108)
+
+
