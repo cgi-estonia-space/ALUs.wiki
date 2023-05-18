@@ -77,5 +77,4 @@ Pixel by pixel comparisons are showing little larger disparity, but this comes f
 Below is a screenshot from one of the NVIDIA provided profilers. This one show kernels run (on the left) along with the total GPU time in percentage consumed by that calculation. On the right side is the total (which is longer from usual because of the profiling overhead) time and also GPU specific stuff like "Compute Utilization" which is marked in red. From that we can conclude that the current implementation would be able to process 3 subswaths around 88% faster, if the implementation could harness GPU all the time. In the main timeline view a lot of gaps can be seen. Hence a ~30 second processing time for SRTM3 scene could be ~3.5 seconds. And for a GPU with 4GB memory they could be processed at the same time, since the kernels listed are utilizing only % of the floating point compute resources (2nd picture).
 
  
-![Screenshot from 2023-05-18 14-59-01](https://github.com/cgi-estonia-space/ALUs/assets/98521380/070f48c2-826d-43f0-a98b-225478d65e5e)
-
+![![](https://github.com/cgi-estonia-space/ALUs/assets/98521380/070f48c2-826d-43f0-a98b-225478d65e5e)](https://github.com/cgi-estonia-space/ALUs/assets/98521380/070f48c2-826d-43f0-a98b-225478d65e5e)
