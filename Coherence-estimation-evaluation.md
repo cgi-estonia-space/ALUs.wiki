@@ -1,6 +1,8 @@
 
 # Benchmark
 
+The sections below describe comparison of ALUs-generated Sentinel-1 coherence products to respective SNAP-generated products. 
+
 Following was performed on AWS [p3.8xlarge instance](https://aws.amazon.com/ec2/instance-types/).\
 Exact commands and story available here - https://github.com/cgi-estonia-space/ALUs-benchmark/blob/main/stories/run_maharashtra.sh \
 Using ALUs version 1.6 available here - https://github.com/cgi-estonia-space/ALUs/releases/tag/v1.6.0 \
