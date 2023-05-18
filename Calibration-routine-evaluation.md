@@ -22,8 +22,6 @@ std dev: ###
 valid percent: ###
 processing time: Processing time in seconds. 
 
-
-
 | calibration_1sw_srtm3                                                                  | min      | max             | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------- | -------- | --------------- | -------------------- | -------------------- | ------------- | ---------------- |
 | S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_IW2_deb_tc_snap.tif | 4.36E-09 | 139.63372802734 | 0.041358601134968    | 0.067379523830514    | 67.67         | 25.319           |
@@ -36,15 +34,16 @@ processing time: Processing time in seconds.
 | S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_IW2_deb_tc.tif      | 1.38E-09 | 96.673011779785 | 0.043002644066667    | 0.068440809284715    | 67.68         | 9.524           |
 |                                                                                                 | 0        | 0               | 1.86996251816396E-13 | 1.99840144432528E-15 | 0             | 7.7742545149097 |
 
-What can be clearly drawn is the processing speed difference with SNAP when SRTM3 and COPDEM 30m are used. COPDEM 30m has higher resolution, hence more pixel calculations are required in order to interpolate values for the raster. For GPU higher computing intensity does not matter and the processing time is equal, while CPU based solution clearly slows down. For this processing routine only terrain correction is affected.
+What can be clearly drawn is the processing speed difference with SNAP when SRTM3 and COPDEM 30m are used. COPDEM 30m has higher resolution, hence more pixel calculations are required in order to interpolate values for the raster. For GPU higher computing intensity does not matter and the processing time is equal, while CPU based solution clearly slows down in case of a higher resolution DEM being used. For this processing routine only terrain correction is affected.
 
-Pixel by pixel comparison using tool called [rastcomp](https://github.com/cgi-estonia-space/rastcomp) results are below.
+Pixel by pixel comparison of SNAP and ALUs outputs using a tool called [rastcomp](https://github.com/cgi-estonia-space/rastcomp) results are shown below.
+
 | DEM single subswath | bad pixels % | pixels different % | avg relative difference PPM |
 |------------------------|--------------|--------------------|-----------------------------|
 | SRTM3 | 0 | 1.615699 | 2.689596141238527 |
 | COPDEM 30m | 0 | 0.288575 | 0.087527928773048 |
 
-The match between pixels is superb. There are always little differences for floating point calculations between different ICs, but for calibration this is especially good. Again, COPDEM 30m results shine, since higher spatial resolution when interpolating pixel values gives less room for errors when approximating.
+The match between pixels is very high. There are diminutive differences for floating point calculations between different ICs, but for calibration this is especially good. Again, COPDEM 30m results are very good, since higher spatial resolution when interpolating pixel values gives less room for errors when approximating.
 
 Below are colored relative difference rasters (differing pixels are hard to spot).
 
