@@ -3,11 +3,14 @@
 
 # Benchmark
 
-Following was performed on AWS [p3.8xlarge instance](https://aws.amazon.com/ec2/instance-types/).\
-Exact commands and story available here - https://github.com/cgi-estonia-space/ALUs-benchmark/blob/main/stories/run_maharashtra.sh \
-Using ALUs version 1.6 available here - https://github.com/cgi-estonia-space/ALUs/releases/tag/v1.6.0
+The sections below describe comparison of ALUs-generated Sentinel-1 products to SNAP-generated products. 
+
+The benchmarking exercise was performed on AWS [p3.8xlarge instance](https://aws.amazon.com/ec2/instance-types/).\
+The exact commands and story are available here - https://github.com/cgi-estonia-space/ALUs-benchmark/blob/main/stories/run_maharashtra.sh \
+The benchmarking exercise uses ALUs version 1.6, available here - https://github.com/cgi-estonia-space/ALUs/releases/tag/v1.6.0
 
 ## Single subswath
+
 The subswath (IW2) contains full landmass hence, a perfect example to validate processing speed, since none of the areas are masked.
 
 | calibration_1sw_srtm3                                                                  | min      | max             | mean                 | std dev              | valid percent | processing time  |
