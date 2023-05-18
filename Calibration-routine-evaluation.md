@@ -35,8 +35,12 @@ Below are colored relative difference rasters (differing pixels are hard to spot
 ![](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/rastcomp_rel_err_legend.png)
 
 **SRTM3**
+
 ![image](https://github.com/cgi-estonia-space/ALUs/assets/98521380/16197852-2bf3-434e-9170-3514e190d37f)
+
 **COPDEM 30m**
-![image](https://github.com/cgi-estonia-space/ALUs/assets/98521380/571faa9b-77aa-421b-8085-fce29f0bfe97)
+
+![image](https://github.com/cgi-estonia-space/ALUs/assets/98521380/4cfdf9a7-ac78-4616-a893-a6599064eae9)
+
 
 
