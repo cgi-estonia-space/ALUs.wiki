@@ -13,14 +13,7 @@ The benchmarking exercise uses ALUs version 1.6, available here - https://github
 
 A single subswath level benchmark was performed on a Sentinel-1 SLC image from 22.07.2021 (product name shown in table below). The subswath (IW2) contains full landmass, hence it provides a perfect example to validate processing speed, since none of the areas are masked out during the terrain correction step.
 
-The two tables below show the comparison results for Calibration Routine outputs, with the SRTM3 and Copernicus 30 DEM's used, respectively. The column names are described below:
-
-min: ###
-max: ###
-mean: ###
-std dev: ###
-valid percent: ###
-processing time: Processing time in seconds. 
+The two tables below show the comparison results for Calibration Routine outputs, with the SRTM3 and Copernicus 30 DEM's used, respectively. The column names are described below: 
 
 | calibration_1sw_srtm3                                                                  | min      | max             | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------- | -------- | --------------- | -------------------- | -------------------- | ------------- | ---------------- |
@@ -89,5 +82,5 @@ Pixel by pixel comparisons are showing little larger disparity, but this comes f
 
 Below is a screenshot from one of the NVIDIA provided profilers. This one show kernels run (on the left) along with the total GPU time in percentage consumed by that calculation. On the right side is the total (which is longer from usual because of the profiling overhead) time and also GPU specific stuff like "Compute Utilization" which is marked in red. From that we can conclude that the current implementation would be able to process 3 subswaths around 88% faster, if the implementation could harness GPU all the time. In the main timeline view a lot of gaps can be seen. Hence a ~30 second processing time for SRTM3 scene could be ~3.5 seconds. And for a GPU with 4GB memory they could be processed at the same time, since the kernels listed are utilizing only % of the floating point compute resources (2nd picture) while enabling to fill the memory with data. This was measured on a personal computer with NVIDIA GeForce GTX 1660 Ti GPU. On a cloud/grid level GPU where floating point calculations throughput is not capped, this would mean smaller "Compute Utilization" and hence even faster theoretical processing time. 
 
- 
-![![](https://github.com/cgi-estonia-space/ALUs/assets/98521380/070f48c2-826d-43f0-a98b-225478d65e5e)](https://github.com/cgi-estonia-space/ALUs/assets/98521380/070f48c2-826d-43f0-a98b-225478d65e5e)
+[For better resolution click picture source](https://github.com/cgi-estonia-space/ALUs/assets/98521380/070f48c2-826d-43f0-a98b-225478d65e5e)
+![](https://github.com/cgi-estonia-space/ALUs/assets/98521380/070f48c2-826d-43f0-a98b-225478d65e5e)
