@@ -14,8 +14,6 @@ A single subswath level benchmark was performed on ... (product name shown in ta
 
 The two tables below show the comparison results for Coherence Routine outputs, with the SRTM3 and Copernicus 30 DEM's used, respectively. The column names are described below:
 
-min: ### max: ### mean: ### std dev: ### valid percent: ### processing time: Processing time in seconds. 
-
 | coherence_1sw_srtm3                                                                           | min                  | max                  | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------------- | -------------------- | -------------------- | -------------------- | -------------------- | ------------- | ---------------- |
 | S1B_IW_SLC__1SDV_20210615T054959_20210615T055026_027363_0344A0_83FE_Orb_Stack_IW1_coh_deb_tc_snap.tif | 3.25E-07             | 0.9982516169548      | 0.24495544725691     | 0.17109892445358     | 60.65         | 54.002           |
@@ -63,6 +61,7 @@ Below is a colored average relative difference.
 
 Below is a screenshot from one of the NVIDIA provided profilers. This one show kernels run (on the left) along with the total GPU time in percentage consumed by that calculation. On the right side is the total (which is longer from usual because of the profiling overhead) time and also GPU specific stuff like "Compute Utilization" which is marked in red. From that we can conclude that the current implementation would be able to process 3 subswaths around ~68% faster, if the implementation could harness GPU all the time. In the main timeline view a lot of gaps can be seen. Hence a ~40 second processing time for SRTM3 scene could be up to 13 seconds only. This was measured on a personal computer with NVIDIA GeForce GTX 1660 Ti GPU. On a cloud/grid level GPU where floating point calculations throughput is not capped, this would mean smaller "Compute Utilization" and hence even faster theoretical processing time. Also those devices have more memory, hence multiple scenes could be processed in parallel
 
+[For better resolution click picture source](https://github.com/cgi-estonia-space/ALUs/assets/98521380/7c21eb62-6d8d-4e1f-8742-880668282163)
 ![coherence_nvvp](https://github.com/cgi-estonia-space/ALUs/assets/98521380/7c21eb62-6d8d-4e1f-8742-880668282163)
 
 
