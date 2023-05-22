@@ -18,7 +18,7 @@ A single subswath level benchmark was performed on ... (product name shown in ta
 
 The two tables below show the pixel value comparison for Coherence estimation routine outputs.
 
-| coherence_1sw_srtm3                                                                           | min                  | max                  | mean                 | std dev              | valid percent | processing time  |
+| 1sw_srtm3                                                                           | min                  | max                  | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------------- | -------------------- | -------------------- | -------------------- | -------------------- | ------------- | ---------------- |
 | SNAP | 3.25E-07             | 0.9982516169548      | 0.24495544725691     | 0.17109892445358     | 60.65         | 54.002           |
 | ALUs      | 5.97E-06             | 0.9982390999794      | 0.24502154781951     | 0.17107058190715     | 60.65         | 11.229           |
@@ -43,7 +43,7 @@ Spots of difference accumulated from floating point calculations. See details - 
 
 Contains almost full landmass hence, a perfect example to validate processing speed, some coastal area to test the masking. Reference and secondary scenes are in offset which would lessen the calculations (6 bursts out of the 9 maximum).
 
-| coherence_3sw_srtm3                                                                                               | min                 | max                  | mean                 | std dev              | valid percent | processing time  |
+| 3sw_srtm3                                                                                               | min                 | max                  | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------------------------- | ------------------- | -------------------- | -------------------- | -------------------- | ------------- | ---------------- |
 | SNAP | 4.58E-06            | 0.99834734201431     | 0.25892419297226     | 0.17795706947082     | 67.59         | 143.63           |
 | ALUs      | 7.72E-06            | 0.99834555387497     | 0.25899367138914     | 0.17797288287752     | 67.59         | 39.516           |
