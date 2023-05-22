@@ -9,23 +9,25 @@ The benchmarking exercise was performed on AWS [p3.8xlarge instance](https://aws
 The exact commands and story are available here - https://github.com/cgi-estonia-space/ALUs-benchmark/blob/main/stories/run_maharashtra.sh \
 The benchmarking exercise uses ALUs version 1.6, available here - https://github.com/cgi-estonia-space/ALUs/releases/tag/v1.6.0
 
+Input product - S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58
+
 ## Single subswath
 
 A single subswath level benchmark was performed on a Sentinel-1 SLC image from 22.07.2021 (product name shown in table below). The subswath (IW2) contains full landmass, hence it provides a perfect example to validate processing speed, since none of the areas are masked out during the terrain correction step.
 
-The two tables below show the comparison results for Calibration Routine outputs, with the SRTM3 and Copernicus 30 DEM's used, respectively. The column names are described below: 
+The two tables below show the pixel value comparison for Calibration Routine outputs, with the SRTM3 and Copernicus 30 DEM's used, respectively. The column names are described below: 
 
 | calibration_1sw_srtm3                                                                  | min      | max             | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------- | -------- | --------------- | -------------------- | -------------------- | ------------- | ---------------- |
-| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_IW2_deb_tc_snap.tif | 4.36E-09 | 139.63372802734 | 0.041358601134968    | 0.067379523830514    | 67.67         | 25.319           |
-| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_IW2_deb_tc.tif      | 4.36E-09 | 139.63372802734 | 0.041358601134643    | 0.067379523766886    | 67.67         | 9.51             |
+| SNAP | 4.36E-09 | 139.63372802734 | 0.041358601134968    | 0.067379523830514    | 67.67         | 25.319           |
+| ALUs      | 4.36E-09 | 139.63372802734 | 0.041358601134643    | 0.067379523766886    | 67.67         | 9.51             |
 | Difference                                                                                      | 0        | 0               | 3.25003912671207E-13 | 6.36279917642923E-11 | 0             | 2.66235541535226 |
 
 | calibration_1sw_copdem                                                                  | min      | max             | mean                 | std dev              | valid percent | processing time |
 | ----------------------------------------------------------------------------------------------- | -------- | --------------- | -------------------- | -------------------- | ------------- | --------------- |
-| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_IW2_deb_tc_snap.tif | 1.38E-09 | 96.673011779785 | 0.043002644066854    | 0.068440809284713    | 67.68         | 74.042          |
-| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_IW2_deb_tc.tif      | 1.38E-09 | 96.673011779785 | 0.043002644066667    | 0.068440809284715    | 67.68         | 9.524           |
-|                                                                                                 | 0        | 0               | 1.86996251816396E-13 | 1.99840144432528E-15 | 0             | 7.7742545149097 |
+| SNAP | 1.38E-09 | 96.673011779785 | 0.043002644066854    | 0.068440809284713    | 67.68         | 74.042          |
+| ALUs      | 1.38E-09 | 96.673011779785 | 0.043002644066667    | 0.068440809284715    | 67.68         | 9.524           |
+| Difference                                                                                                | 0        | 0               | 1.86996251816396E-13 | 1.99840144432528E-15 | 0             | 7.7742545149097 |
 
 What can be clearly drawn is the processing speed difference with SNAP when SRTM3 and COPDEM 30m are used. COPDEM 30m has higher resolution, hence more pixel calculations are required in order to interpolate values for the raster. For GPU higher computing intensity does not matter and the processing time is equal, while CPU based solution clearly slows down in case of a higher resolution DEM being used. For this processing routine only terrain correction is affected.
 
@@ -56,15 +58,15 @@ The scene contains about 15% of sea that is masked out during the processing.
 
 | calibration_3sw_srtm3                                                                               | min      | max             | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------------------- | -------- | --------------- | -------------------- | -------------------- | ------------- | ---------------- |
-| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_deb_mrg_IW1_IW2_IW3_tc_snap.tif | 3.55E-09 | 403.77536010742 | 0.038183092419879    | 0.07526116163104     | 59.56         | 47.257           |
-| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_deb_mrg_IW1_IW2_IW3_tc.tif      | 3.55E-09 | 403.77536010742 | 0.038183064136637    | 0.075261126198311    | 59.56         | 30.214           |
+| SNAP | 3.55E-09 | 403.77536010742 | 0.038183092419879    | 0.07526116163104     | 59.56         | 47.257           |
+| ALUs     | 3.55E-09 | 403.77536010742 | 0.038183064136637    | 0.075261126198311    | 59.56         | 30.214           |
 | Difference                                                                                                  | 0        | 0               | 2.82832419984391E-08 | 3.54327290008616E-08 | 0             | 1.56407625604025 |
 
 
 | calibration_3sw_copdem                                                                              | min      | max             | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------------------- | -------- | --------------- | -------------------- | -------------------- | ------------- | ---------------- |
-| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_deb_mrg_IW1_IW2_IW3_tc_snap.tif | 8.20E-09 | 523.56628417969 | 0.039470374739396    | 0.091372051397192    | 59.49         | 170.027          |
-| S1A_IW_SLC__1SDV_20210722T005537_20210722T005604_038883_049695_2E58_tnr_Cal_deb_mrg_IW1_IW2_IW3_tc.tif      | 8.20E-09 | 523.56628417969 | 0.03947034975309     | 0.09137200920301     | 59.49         | 29.991           |
+| SNAP | 8.20E-09 | 523.56628417969 | 0.039470374739396    | 0.091372051397192    | 59.49         | 170.027          |
+| ALUs     | 8.20E-09 | 523.56628417969 | 0.03947034975309     | 0.09137200920301     | 59.49         | 29.991           |
 | Difference                                                                                                  | 0        | 0               | 2.49863060033939E-08 | 4.21941820094585E-08 | 0             | 5.66926744690074 |
 
 Again, same conclusions can be drawn as before, although since data amount is trice over the single subwath, the I/O speed does influence the difference between CPU and GPU based solution. Also, calibration routine is not that math heavy as coherence estimation for example, the pure gain over the CPU solution is not that high.
