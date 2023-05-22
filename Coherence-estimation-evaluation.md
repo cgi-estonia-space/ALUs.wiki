@@ -16,13 +16,13 @@ Input scenes:
 
 A single subswath level benchmark was performed on ... (product name shown in table below). The subswath (IW2) contains full landmass, hence it provides a perfect example to validate processing speed, since none of the areas are masked out during the terrain correction step. Although reference and secondary scenes are in offset which would lessen the calculations (6 bursts out of the 9 maximum).
 
-The two tables below show the comparison results for Coherence Routine outputs, with the SRTM3 and Copernicus 30 DEM's used, respectively. The column names are described below:
+The two tables below show the pixel value comparison for Coherence estimation routine outputs.
 
 | coherence_1sw_srtm3                                                                           | min                  | max                  | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------------- | -------------------- | -------------------- | -------------------- | -------------------- | ------------- | ---------------- |
-| S1B_IW_SLC__1SDV_20210615T054959_20210615T055026_027363_0344A0_83FE_Orb_Stack_IW1_coh_deb_tc_snap.tif | 3.25E-07             | 0.9982516169548      | 0.24495544725691     | 0.17109892445358     | 60.65         | 54.002           |
-| S1B_IW_SLC__1SDV_20210615T054959_20210615T055026_027363_0344A0_83FE_Orb_Stack_IW1_coh_deb_tc.tif      | 5.97E-06             | 0.9982390999794      | 0.24502154781951     | 0.17107058190715     | 60.65         | 11.229           |
-|                                                                                                       | 5.64537683089836E-06 | 1.25169753999455E-05 | 6.61005626000077E-05 | 2.83425464299991E-05 | 0             | 4.80915486686259 |
+| SNAP | 3.25E-07             | 0.9982516169548      | 0.24495544725691     | 0.17109892445358     | 60.65         | 54.002           |
+| ALUs      | 5.97E-06             | 0.9982390999794      | 0.24502154781951     | 0.17107058190715     | 60.65         | 11.229           |
+| Difference                                                                                                     | 5.64537683089836E-06 | 1.25169753999455E-05 | 6.61005626000077E-05 | 2.83425464299991E-05 | 0             | 4.80915486686259 |
 
 Pixel by pixel comparison of SNAP and ALUs outputs using a tool called [rastcomp](https://github.com/cgi-estonia-space/rastcomp) results are shown below.
 | DEM single subswath | bad pixels % | pixels different % | avg relative difference PPM |
@@ -45,9 +45,9 @@ Contains almost full landmass hence, a perfect example to validate processing sp
 
 | coherence_3sw_srtm3                                                                                               | min                 | max                  | mean                 | std dev              | valid percent | processing time  |
 | ----------------------------------------------------------------------------------------------------------------- | ------------------- | -------------------- | -------------------- | -------------------- | ------------- | ---------------- |
-| S1B_IW_SLC__1SDV_20210615T054959_20210615T055026_027363_0344A0_83FE_Orb_Stack_coh_deb_mrg_IW1_IW2_IW3_tc_snap.tif | 4.58E-06            | 0.99834734201431     | 0.25892419297226     | 0.17795706947082     | 67.59         | 143.63           |
-| S1B_IW_SLC__1SDV_20210615T054959_20210615T055026_027363_0344A0_83FE_Orb_Stack_coh_deb_mrg_IW1_IW2_IW3_tc.tif      | 7.72E-06            | 0.99834555387497     | 0.25899367138914     | 0.17797288287752     | 67.59         | 39.516           |
-|                                                                                                                   | 3.1410768315255E-06 | 1.78813933993105E-06 | 6.94784168799867E-05 | 1.58134067000104E-05 | 0             | 3.63473023585383 |
+| SNAP | 4.58E-06            | 0.99834734201431     | 0.25892419297226     | 0.17795706947082     | 67.59         | 143.63           |
+| ALUs      | 7.72E-06            | 0.99834555387497     | 0.25899367138914     | 0.17797288287752     | 67.59         | 39.516           |
+| Difference                                                                                                                | 3.1410768315255E-06 | 1.78813933993105E-06 | 6.94784168799867E-05 | 1.58134067000104E-05 | 0             | 3.63473023585383 |
 
 Pixel by pixel comparisons
 
