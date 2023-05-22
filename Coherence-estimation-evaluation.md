@@ -8,6 +8,10 @@ The exact commands and story available here - https://github.com/cgi-estonia-spa
 The benchmarking exercise uses ALUs version 1.6, available here - https://github.com/cgi-estonia-space/ALUs/releases/tag/v1.6.0 \
 SNAP version - 9.3.0
 
+Input scenes:
+* S1A_IW_SLC__1SDV_20210703T055050_20210703T055117_038609_048E45_35F7
+* S1B_IW_SLC__1SDV_20210721T055001_20210721T055028_027888_0353E2_E1B5
+
 ## Single subswath
 
 A single subswath level benchmark was performed on ... (product name shown in table below). The subswath (IW2) contains full landmass, hence it provides a perfect example to validate processing speed, since none of the areas are masked out during the terrain correction step. Although reference and secondary scenes are in offset which would lessen the calculations (6 bursts out of the 9 maximum).
