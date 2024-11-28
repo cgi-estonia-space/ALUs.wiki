@@ -31,11 +31,11 @@ Pixel by pixel comparison of SNAP and ALUs outputs using a tool called [rastcomp
 
 Pixel by pixel comparison shows that almost all pixels differ by some decimal point, but the average relative difference is actually around 0.1%. There are always little differences for floating point calculations between different ICs. These differences come from the interpolation of orbital information interpolation that are used by back-geocoding. Also some differences are introduced by coherence operation. Below is a colored average relative difference.
 
-![](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/rastcomp_rel_err_legend.png)
+![](https://private-user-images.githubusercontent.com/98521380/390694720-6abab687-e440-4071-ab8b-b523882aedc9.png?jwt=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJnaXRodWIuY29tIiwiYXVkIjoicmF3LmdpdGh1YnVzZXJjb250ZW50LmNvbSIsImtleSI6ImtleTUiLCJleHAiOjE3MzI3ODg2MTMsIm5iZiI6MTczMjc4ODMxMywicGF0aCI6Ii85ODUyMTM4MC8zOTA2OTQ3MjAtNmFiYWI2ODctZTQ0MC00MDcxLWFiOGItYjUyMzg4MmFlZGM5LnBuZz9YLUFtei1BbGdvcml0aG09QVdTNC1ITUFDLVNIQTI1NiZYLUFtei1DcmVkZW50aWFsPUFLSUFWQ09EWUxTQTUzUFFLNFpBJTJGMjAyNDExMjglMkZ1cy1lYXN0LTElMkZzMyUyRmF3czRfcmVxdWVzdCZYLUFtei1EYXRlPTIwMjQxMTI4VDEwMDUxM1omWC1BbXotRXhwaXJlcz0zMDAmWC1BbXotU2lnbmF0dXJlPTYyMThiZDYyNDVlMDg2MDViYzY5MjY5ZDlhNWRhYTY5MGI0N2I5OTBkZmI3Y2FkYmMwYTI3YzUzMzBiMTc5YTQmWC1BbXotU2lnbmVkSGVhZGVycz1ob3N0In0.jtr6_7JgotxqYgfLLosCoa0Pyb2LP9PPxYUluGQQBRU)
 
 ![image](https://github.com/cgi-estonia-space/ALUs/assets/98521380/d6faa053-5015-48c3-8d19-670d11676a76)
 
-Spots of difference accumulated from floating point calculations. See details - https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/GPU-GSTP-MPR-0008.pdf
+Spots of difference accumulated from floating point calculations. See details - https://github.com/user-attachments/files/17943084/GPU-GSTP-MPR-0008.pdf
 
 ![image](https://github.com/cgi-estonia-space/ALUs/assets/98521380/3581e3f9-03db-4e6c-a83f-d88740880902)
 
