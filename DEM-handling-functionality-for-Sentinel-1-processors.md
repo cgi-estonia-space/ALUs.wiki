@@ -102,7 +102,8 @@ Visually they produce similar results. Below the differences with the one above 
 
 Legend
 
-![image](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/rastcomp_rel_err_legend.png)
+![relative_error_legend](https://github.com/user-attachments/assets/8b2f065d-0d2a-4eec-86c9-d60e08d55383)
+
 
 **Linear**
 ![image](https://user-images.githubusercontent.com/98521380/222707567-ea0533a9-e8c7-40e6-aff1-6ba86e3be843.png)
