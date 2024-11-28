@@ -42,7 +42,8 @@ The match between pixels is very high. There are diminutive differences for floa
 
 Below are colored relative difference rasters (differing pixels are hard to spot).
 
-![](https://alus-goods-set.s3.eu-central-1.amazonaws.com/alus_repo_docs/wiki/rastcomp_rel_err_legend.png)
+![rastcomp_rel_err_legend](https://github.com/user-attachments/assets/3df53e91-4891-4ba8-80ca-add1d495f26b)
+
 
 **SRTM3**
 
