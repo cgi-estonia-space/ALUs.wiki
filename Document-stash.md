@@ -6,3 +6,4 @@ bye bye S3
 ![coh_nvvp](https://github.com/user-attachments/assets/f284d399-3897-432e-a384-4b63c37c5e8c)
 
 [GPU-GSTP-MPR-0008.pdf](https://github.com/user-attachments/files/17943084/GPU-GSTP-MPR-0008.pdf)
+[GPU-GSTP-27_08_2021.pdf](https://github.com/user-attachments/files/17944016/GPU-GSTP-27_08_2021.pdf)
